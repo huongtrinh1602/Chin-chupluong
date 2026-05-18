@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>Toán Tư Duy - 5 Dạng Chốt Lượng Tương Tác</title>
+    <style>
+        * { box-sizing: border-box; -webkit-user-select: none; user-select: none; }
+        
+        body {
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background: linear-gradient(135deg, #fff7ed 0%, #f0fdf4 50%, #eff6ff 100%);
+            margin: 0; padding: 20px;
+            display: flex; flex-direction: column; align-items: center;
+            min-height: 100vh;
+        }
+
+        .header-banner {
+            background: linear-gradient(90deg, #ea580c 0%, #0284c7 50%, #16a34a 100%);
+            color: #ffffff; font-weight: bold; padding: 16px 24px; border-radius: 24px; 
+            font-size: 1.3rem; margin-bottom: 25px; text-align: center; width: 100%; max-width: 1000px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+            text-transform: uppercase; letter-spacing: 0.5px;
+        }
+
+        .exercise-grid {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+            gap: 25px; width: 100%; max-width: 1000px; margin-bottom: 30px;
+        }
+
+        .exercise-box {
+            background: #ffffff; border: 4px solid #fdba74; border-radius: 24px;
+            padding: 18px; display: flex; flex-direction: column; align-items: center;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.03); position: relative; min-height: 320px;
+            transition: all 0.25s ease;
+        }
+        .exercise-box:hover { transform: translateY(-3px); box-shadow: 0 12px 30px rgba(0,0,0,0.06); }
+
+        .box-task-title {
+            font-size: 0.95rem; font-weight: bold; color: #7c2d12; background: #ffedd5;
+            padding: 6px 14px; border-radius: 14px; margin-bottom: 15px; width: 100%; text-align: left;
+            border-left: 5px solid #ea580c; display: flex; align-items: center; gap: 6px;
+        }
+
+        .display-zone {
+            background: #fafafa; border: 3px dashed #fde047; border-radius: 20px;
+            width: 100%; height: 130px; display: flex; flex-direction: column;
+            justify-content: center; align-items: center; margin-bottom: 15px; position: relative;
+            overflow: hidden;
+        }
+
+        /* Định dạng bố cục sắp xếp icon */
+        .grid-layout-fixed {
+            display: grid; justify-content: center; justify-items: center; align-items: center; gap: 6px 10px;
+            transition: all 0.2s ease;
+        }
+
+        .grid-layout-fixed span, .row-layout span {
+            display: inline-block; font-size: 2.3rem; line-height: 1;
+            filter: drop-shadow(0px 3px 2px rgba(0,0,0,0.06));
+            animation: popIn 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+        .row-layout { display: flex; gap: 12px; justify-content: center; }
+
+        /* TỰ ĐỘNG THU NHỎ KHI HÌNH QUÁ NHIỀU (ÁP DỤNG THEO YÊU CẦU DẠNG 5) */
+        .scale-small span {
+            font-size: 1.55rem !important;
+        }
+
+        /* ĐỊNH DẠNG HÀNG PHÍM CHỌN ĐÁP ÁN (DẠNG 1 & DẠNG 5) */
+        .keyboard-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; width: 100%; }
+        
+        .num-btn {
+            height: 46px; background: #ffffff; border: 2.5px solid #cbd5e1; border-radius: 14px;
+            font-size: 1.35rem; font-weight: bold; color: #334155; cursor: pointer; box-shadow: 0 4px 0 #cbd5e1;
+            display: flex; justify-content: center; align-items: center; transition: all 0.05s ease;
+        }
+        .num-btn:active { transform: translateY(3px); box-shadow: 0 1px 0 #cbd5e1; }
+        
+        .num-btn.v-orange { border-color: #fed7aa; box-shadow: 0 4px 0 #fb923c; color: #ea580c; }
+        .num-btn.v-blue { border-color: #bae6fd; box-shadow: 0 4px 0 #7dd3fc; color: #0284c7; }
+        .num-btn.v-green { border-color: #bbf7d0; box-shadow: 0 4px 0 #4ade80; color: #16a34a; }
+        .num-btn.v-purple { border-color: #fbcfe8; box-shadow: 0 4px 0 #f472b6; color: #db2777; }
+
+        /* BONG BÓNG BO TRÒN TRỰC QUAN (DẠNG 3) */
+        .circle-options-zone { display: flex; justify-content: center; gap: 18px; width: 100%; }
+        .circle-bubble-item {
+            width: 54px; height: 54px; border-radius: 50%; border: 3px solid #cbd5e1; background: #ffffff;
+            font-size: 1.4rem; font-weight: bold; color: #475569; cursor: pointer; display: flex;
+            justify-content: center; align-items: center; box-shadow: 0 4px 0 #cbd5e1; transition: all 0.1s;
+        }
+
+        /* KHUNG CHỨA ĐỐI XỨNG & ĐIỀN Ô (DẠNG 2, 4, 5) */
+        .symmetry-container { display: flex; width: 100%; align-items: center; justify-content: space-between; padding: 0 5px; }
+        .symmetry-visual { flex: 1; display: flex; justify-content: center; align-items: center; background: #f8fafc; border: 2px dashed #e2e8f0; border-radius: 14px; height: 110px; overflow: hidden; }
+        .symmetry-divider { width: 3px; height: 80px; background: #cbd5e1; border-radius: 2px; margin: 0 15px; position: relative; }
+        .symmetry-divider::before { content: '↔️'; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); font-size: 0.8rem; background: #fff; padding: 2px; }
+        
+        .interactive-right-zone { display: flex; flex-direction: column; gap: 5px; width: 90px; }
+        .fill-input-box {
+            width: 100%; height: 46px; border: 3px solid #cbd5e1; border-radius: 12px;
+            text-align: center; font-size: 1.4rem; font-weight: bold; color: #1e293b; background: #f8fafc;
+        }
+
+        /* BIỂU DIỄN ĐƯỜNG NỐI MÔ PHỎNG */
+        .match-indicator-text {
+            flex: 1; height: 46px; background: #f8fafc; border: 2.5px dashed #94a3b8; border-radius: 14px;
+            font-size: 0.85rem; font-weight: bold; color: #64748b; display: flex; justify-content: center; align-items: center;
+            text-transform: uppercase; text-align: center; padding: 0 4px;
+        }
+
+        /* HIỆU ỨNG THÀNH CÔNG VÀ SAI SÓT */
+        .exercise-box.box-correct { border-color: #22c55e !important; background-color: #f0fdf4; }
+        .exercise-box.box-correct .display-zone, .exercise-box.box-correct .symmetry-visual { border-color: #86efac; background-color: #ffffff; }
+        .exercise-box.box-correct .action-block-wrapper { pointer-events: none; opacity: 0.3; }
+
+        .shake-effect { animation: boxWobble 0.25s ease-in-out; border-color: #ef4444 !important; }
+        @keyframes boxWobble { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); } }
+        @keyframes popIn { 0% { transform: scale(0); opacity: 0; } 100% { transform: scale(1); opacity: 1; } }
+
+        /* NÚT THAY ĐỔI ĐỀ BÀI */
+        .next-page-container { width: 100%; max-width: 1000px; display: flex; justify-content: center; margin-top: 10px; margin-bottom: 40px; }
+        .next-page-btn {
+            width: 85%; max-width: 380px; height: 58px; background: #22c55e; color: white; font-size: 1.35rem; font-weight: bold; border: none;
+            border-radius: 20px; cursor: pointer; box-shadow: 0 6px 0 #16a34a; display: flex; justify-content: center; align-items: center; gap: 12px;
+        }
+        .next-page-btn:active { transform: translateY(4px); box-shadow: 0 2px 0 #16a34a; }
+    </style>
+</head>
+<body>
+
+    <div class="header-banner">🧮 TOÁN TƯ DUY: MÔ PHỎNG ĐẦY ĐỦ 5 DẠNG CHỐT LƯỢNG 📋</div>
+
+    <div class="exercise-grid" id="main-exercise-grid"></div>
+
+    <div class="next-page-container">
+        <button class="next-page-btn" onclick="shuffleNewPage()">🔄 ĐỔI BÀI MỚI TOÀN BỘ ✨</button>
+    </div>
+
+<script>
+    var audioCtx = null;
+    var totalBoxes = 5; 
+    var boxAnswers = [];
+    var boxGameTypes = [];
+
+    // Danh sách icon phong phú cho bé học đếm
+    var cuteIconsPool = ['🚗', '🥕', '🍟', '🍕', '🧁', '🍉', '🐱', '🐰', '🦊', '🐸', '🍎', '🍓'];
+
+    function initAudio() {
+        try { if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)(); if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume(); } catch (e) {}
+    }
+
+    function playTingTing() {
+        try { initAudio(); if (!audioCtx) return; var now = audioCtx.currentTime; var osc1 = audioCtx.createOscillator(); var gain1 = audioCtx.createGain(); osc1.frequency.setValueAtTime(523.25, now); gain1.gain.setValueAtTime(0.12, now); gain1.gain.exponentialRampToValueAtTime(0.01, now + 0.08); osc1.connect(gain1); gain1.connect(audioCtx.destination); osc1.start(now); osc1.stop(now + 0.08); var osc2 = audioCtx.createOscillator(); var gain2 = audioCtx.createGain(); osc2.frequency.setValueAtTime(659.25, now + 0.07); gain2.gain.setValueAtTime(0.12, now + 0.07); gain2.gain.exponentialRampToValueAtTime(0.01, now + 0.2); osc2.connect(gain2); gain2.connect(audioCtx.destination); osc2.start(now + 0.07); osc2.stop(now + 0.2); } catch (e) {}
+    }
+
+    function playOO() {
+        try { initAudio(); if (!audioCtx) return; var now = audioCtx.currentTime; var osc = audioCtx.createOscillator(); var gain = audioCtx.createGain(); osc.type = 'triangle'; osc.frequency.setValueAtTime(140, now); osc.frequency.linearRampToValueAtTime(95, now + 0.2); gain.gain.setValueAtTime(0.18, now); gain.gain.exponentialRampToValueAtTime(0.01, now + 0.22); osc.connect(gain); gain.connect(audioCtx.destination); osc.start(now); osc.stop(now + 0.22); } catch (e) {}
+    }
+
+    // Hàm tạo giao diện lưới sắp xếp icon tự động thu nhỏ nếu số lượng lớn
+    function generateFixedHàngLốiHtml(icon, number, forceScale) {
+        var htmlContent = '';
+        var needScale = forceScale || (number >= 6); // Tự động thu nhỏ khi hình >= 6
+        var scaleClass = needScale ? ' scale-small' : '';
+
+        if (number <= 5) {
+            htmlContent += '<div class="row-layout' + scaleClass + '">';
+            for (var i = 0; i < number; i++) htmlContent += '<span>' + icon + '</span>';
+            htmlContent += '</div>';
+            return htmlContent;
+        } 
+        
+        var columns = 5;
+        if (number === 6) columns = 3; 
+        else if (number === 7 || number === 8) columns = 4; 
+        else if (number === 9) columns = 3;
+
+        var gridItems = '';
+        for (var i = 0; i < number; i++) gridItems += '<span>' + icon + '</span>';
+        return '<div class="grid-layout-fixed' + scaleClass + '" style="grid-template-columns: repeat(' + columns + ', auto);">' + gridItems + '</div>';
+    }
+
+    function generateUniqueOptions(correctAnswer, size) {
+        var options = [correctAnswer];
+        while (options.length < size) {
+            var fakeNum = Math.floor(Math.random() * 9) + 1;
+            if (options.indexOf(fakeNum) === -1) options.push(fakeNum);
+        }
+        options.sort(function() { return 0.5 - Math.random(); });
+        return options;
+    }
+
+    function createLayout() {
+        var gridContainer = document.getElementById('main-exercise-grid');
+        var fullHtml = '';
+        for (var i = 0; i < totalBoxes; i++) {
+            boxAnswers.push(0);
+            boxGameTypes.push('');
+            fullHtml += '<div class="exercise-box" id="box-item-' + i + '">' +
+                            '<div class="box-task-title" id="task-title-' + i + '"></div>' +
+                            '<div class="display-zone" id="zone-display-' + i + '"></div>' +
+                            '<div style="width:100%;" class="action-block-wrapper" id="action-zone-' + i + '"></div>' +
+                        '</div>';
+        }
+        gridContainer.innerHTML = fullHtml;
+    }
+
+    function shuffleNewPage() {
+        initAudio();
+        var shuffledIcons = [].concat(cuteIconsPool);
+        shuffledIcons.sort(function() { return 0.5 - Math.random(); });
+
+        // Khởi tạo chính xác cấu trúc 5 dạng chốt lượng đan xen
+        var typesPool = ['DẠNG_1_KHOANH_SỐ_NGANG', 'DẠNG_2_NỐI_Ô_HÌNH_SỐ', 'DẠNG_3_BONG_BÓNG_TRÒN', 'DẠNG_4_ĐIỀN_SỐ_Ô', 'DẠNG_5_NỐI_ĐỐI_XỨNG'];
+        
+        for (var i = 0; i < totalBoxes; i++) {
+            var boxElement = document.getElementById('box-item-' + i);
+            if (!boxElement) continue;
+            
+            boxElement.classList.remove('box-correct', 'shake-effect');
+
+            var targetCount = Math.floor(Math.random() * 9) + 1;
+            boxAnswers[i] = targetCount;
+
+            var currentType = typesPool[i];
+            boxGameTypes[i] = currentType;
+
+            var currentIcon = shuffledIcons[i % shuffledIcons.length];
+            var displayZone = document.getElementById('zone-display-' + i);
+            var actionArea = document.getElementById('action-zone-' + i);
+            var titleArea = document.getElementById('task-title-' + i);
+
+            // Khôi phục hiển thị vùng chứa mặc định
+            displayZone.style.display = 'flex';
+            displayZone.innerHTML = generateFixedHàngLốiHtml(currentIcon, targetCount, false);
+
+            // MÔ PHỎNG CHI TIẾT TỪNG DẠNG TOÁN TỰ DUY CHỐT LƯỢNG
+            if (currentType === 'DẠNG_1_KHOANH_SỐ_NGANG') {
+                titleArea.innerText = "1️⃣ Dạng 1: Khoanh số tương ứng (Hàng ngang):";
+                var options = generateUniqueOptions(targetCount, 4);
+                var buttonsHtml = '<div class="keyboard-row">';
+                for (var btnIndex = 0; btnIndex < 4; btnIndex++) {
+                    buttonsHtml += '<button class="num-btn v-orange" onclick="checkChoice(' + i + ', ' + options[btnIndex] + ')">' + options[btnIndex] + '</button>';
+                }
+                buttonsHtml += '</div>';
+                actionArea.innerHTML = buttonsHtml;
+
+            } else if (currentType === 'DẠNG_2_NỐI_Ô_HÌNH_SỐ') {
+                titleArea.innerText = "2️⃣ Dạng 2: Nối ô hình vẽ với số tương ứng:";
+                var options = generateUniqueOptions(targetCount, 3);
+                var matchHtml = '<div class="symmetry-container" style="gap:10px;">' +
+                                    '<div id="match-status-text-' + i + '" class="match-indicator-text">🔗 Chọn số nối hình</div>' +
+                                    '<div style="display:flex; gap:6px;">';
+                for (var btnIndex = 0; btnIndex < 3; btnIndex++) {
+                    matchHtml += '<button class="num-btn v-purple" style="width:48px; height:46px;" onclick="checkMatchChoice(' + i + ', ' + options[btnIndex] + ')">' + options[btnIndex] + '</button>';
+                }
+                matchHtml += '</div></div>';
+                actionArea.innerHTML = matchHtml;
+
+            } else if (currentType === 'DẠNG_3_BONG_BÓNG_TRÒN') {
+                titleArea.innerText = "3️⃣ Dạng 3: Khoanh tròn lượng số đúng (Bong bóng):";
+                var options = generateUniqueOptions(targetCount, 3);
+                var circleHtml = '<div class="circle-options-zone">';
+                for (var btnIndex = 0; btnIndex < 3; btnIndex++) {
+                    circleHtml += '<div class="circle-bubble-item" onclick="checkCircleBubbleChoice(' + i + ', ' + options[btnIndex] + ', this)">' + options[btnIndex] + '</div>';
+                }
+                circleHtml += '</div>';
+                actionArea.innerHTML = circleHtml;
+
+            } else if (currentType === 'DẠNG_4_ĐIỀN_SỐ_Ô') {
+                titleArea.innerText = "4️⃣ Dạng 4: Điền số thích hợp vào ô trống:";
+                displayZone.innerHTML = 
+                    '<div class="symmetry-container">' +
+                        '<div class="symmetry-visual" style="border:none; background:transparent;">' + generateFixedHàngLốiHtml(currentIcon, targetCount, false) + '</div>' +
+                        '<div class="interactive-right-zone">' +
+                            '<input type="text" class="fill-input-box" id="input-fill-' + i + '" placeholder="?" oninput="validateInputFill(' + i + ', this)">' +
+                        '</div>' +
+                    '</div>';
+                actionArea.innerHTML = '<div style="text-align:center; font-size:0.85rem; color:#94a3b8; padding-top:4px;">Bé hãy đếm và nhập số đúng vào ô vuông nhé!</div>';
+
+            } else if (currentType === 'DẠNG_5_NỐI_ĐỐI_XỨNG') {
+                titleArea.innerText = "5️⃣ Dạng 5: Nối đối xứng (Tự thu nhỏ khi số lượng nhiều):";
+                
+                // Ép buộc hoặc kiểm tra tự động kích hoạt chế độ thu nhỏ cho Dạng 5
+                var forceReduce = (targetCount >= 5); 
+                
+                displayZone.innerHTML = 
+                    '<div class="symmetry-container">' +
+                        '<div class="symmetry-visual">' + generateFixedHàngLốiHtml(currentIcon, targetCount, forceReduce) + '</div>' +
+                        '<div class="symmetry-divider"></div>' +
+                        '<div class="interactive-right-zone" id="symmetry-score-view-' + i + '" style="font-size:1.35rem; font-weight:bold; color:#0284c7; text-align:center; background:#e0f2fe; padding:10px; border-radius:12px; border:2px solid #bae6fd;">❓</div>' +
+                    '</div>';
+                
+                var options = generateUniqueOptions(targetCount, 3);
+                var buttonsHtml = '<div class="keyboard-row" style="grid-template-columns: repeat(3, 1fr);">';
+                for (var btnIndex = 0; btnIndex < 3; btnIndex++) {
+                    buttonsHtml += '<button class="num-btn v-blue" onclick="checkSymmetryChoice(' + i + ', ' + options[btnIndex] + ')">Số ' + options[btnIndex] + '</button>';
+                }
+                buttonsHtml += '</div>';
+                actionArea.innerHTML = buttonsHtml;
+            }
+        }
+    }
+
+    // Các hàm kiểm tra và xử lý logic tương tác
+    function checkChoice(boxId, chosenNum) {
+        var targetElement = document.getElementById('box-item-' + boxId);
+        if (chosenNum === boxAnswers[boxId]) {
+            playTingTing();
+            targetElement.classList.remove('shake-effect');
+            targetElement.classList.add('box-correct');
+        } else {
+            playOO();
+            targetElement.classList.remove('shake-effect');
+            void targetElement.offsetWidth; 
+            targetElement.classList.add('shake-effect');
+        }
+    }
+
+    function checkCircleBubbleChoice(boxId, chosenNum, bubbleNode) {
+        var targetElement = document.getElementById('box-item-' + boxId);
+        if (chosenNum === boxAnswers[boxId]) {
+            playTingTing();
+            bubbleNode.style.borderColor = '#22c55e';
+            bubbleNode.style.backgroundColor = '#bbf7d0';
+            bubbleNode.style.color = '#15803d';
+            bubbleNode.style.boxShadow = 'none';
+            targetElement.classList.remove('shake-effect');
+            targetElement.classList.add('box-correct');
+        } else {
+            playOO();
+            targetElement.classList.remove('shake-effect');
+            void targetElement.offsetWidth; 
+            targetElement.classList.add('shake-effect');
+            bubbleNode.style.borderColor = '#ef4444';
+            bubbleNode.style.color = '#ef4444';
+            setTimeout(function() {
+                bubbleNode.style.borderColor = '#cbd5e1';
+                bubbleNode.style.color = '#475569';
+            }, 800);
+        }
+    }
+
+    function validateInputFill(boxId, inputNode) {
+        var userText = inputNode.value.trim();
+        if (userText === '') return;
+        
+        var targetNum = parseInt(userText, 10);
+        var targetElement = document.getElementById('box-item-' + boxId);
+        
+        if (targetNum === boxAnswers[boxId]) {
+            playTingTing();
+            inputNode.blur();
+            inputNode.style.borderColor = '#22c55e';
+            inputNode.style.background = '#f0fdf4';
+            targetElement.classList.remove('shake-effect');
+            targetElement.classList.add('box-correct');
+        } else if (userText.length >= String(boxAnswers[boxId]).length) {
+            playOO();
+            targetElement.classList.remove('shake-effect');
+            void targetElement.offsetWidth; 
+            targetElement.classList.add('shake-effect');
+            inputNode.value = '';
+        }
+    }
+
+    function checkSymmetryChoice(boxId, chosenNum) {
+        var targetElement = document.getElementById('box-item-' + boxId);
+        var viewNode = document.getElementById('symmetry-score-view-' + boxId);
+        
+        if (chosenNum === boxAnswers[boxId]) {
+            playTingTing();
+            if (viewNode) {
+                viewNode.innerText = "✅ " + chosenNum;
+                viewNode.style.background = '#f0fdf4';
+                viewNode.style.borderColor = '#22c55e';
+                viewNode.style.color = '#16a34a';
+            }
+            targetElement.classList.remove('shake-effect');
+            targetElement.classList.add('box-correct');
+        } else {
+            playOO();
+            targetElement.classList.remove('shake-effect');
+            void targetElement.offsetWidth; 
+            targetElement.classList.add('shake-effect');
+        }
+    }
+
+    function checkMatchChoice(boxId, chosenNum) {
+        var targetElement = document.getElementById('box-item-' + boxId);
+        var statusNode = document.getElementById('match-status-text-' + boxId);
+        
+        if (chosenNum === boxAnswers[boxId]) {
+            playTingTing();
+            if (statusNode) {
+                statusNode.innerText = "✅ ĐÃ NỐI: " + chosenNum;
+                statusNode.style.background = '#f0fdf4';
+                statusNode.style.borderColor = '#22c55e';
+                statusNode.style.color = '#16a34a';
+            }
+            targetElement.classList.remove('shake-effect');
+            targetElement.classList.add('box-correct');
+        } else {
+            playOO();
+            targetElement.classList.remove('shake-effect');
+            void targetElement.offsetWidth; 
+            targetElement.classList.add('shake-effect');
+        }
+    }
+
+    window.onload = function() {
+        createLayout();
+        shuffleNewPage();
+    };
+</script>
+</body>
+</html>
